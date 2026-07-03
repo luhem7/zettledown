@@ -1,0 +1,23 @@
+[package]
+name = "zettledown"
+version = "0.1.0"
+edition = "2024"
+description = "A Markdown superset for card-based (Zettelkasten-style) notes: per-card JSON metadata, stateful TODOs, and wikilinks."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/luhem7/zettledown"
+readme = "README.md"
+keywords = ["markdown", "zettelkasten", "notes", "parser", "pkm"]
+categories = ["parser-implementations", "text-processing"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+thiserror = "2"
+chrono = "0.4"
+clap = { version = "4", features = ["derive"] }
+anyhow = "1"
+
+[[bin]]
+name = "zettledown"
+path = "src/bin/zettledown.rs"
